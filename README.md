@@ -30,7 +30,7 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 ## Compatibility
 | Mendix version | Package | Java libraries |
 |---|---|---|
-| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v4.0.0.mpk` | Managed Java dependency (`com.huaweicloud:esdk-obs-java-bundle:3.26.9`), resolved by Studio Pro into `vendorlib/` |
+| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v4.0.1.mpk` | Managed Java dependencies (`com.huaweicloud:esdk-obs-java:3.26.9` with `jackson-core`/`jackson-databind` 2.21.10, `jackson-annotations` 2.21 and `log4j-api`/`log4j-core` 2.25.6), resolved by Studio Pro into `vendorlib/` |
 | 9.x | Marketplace 3.0.1 (`release/HuaweiOBSConnector_mx9_v2.0.x.mpk` in this repo) | Jars in `userlib/` (`.RequiredLib`) |
 | 8.x / 7.x | `release/HuaweiOBSConnector_mx8_*.mpk`, `_mx7_*.mpk` | Jars in `userlib/` |
 
@@ -47,7 +47,7 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 - The pages were rebuilt. If you copied or changed the module's pages, re-apply your changes after the upgrade. `Region_NewEdit` now takes a second parameter, `HuaweiConfig`.
 
 ## Dependencies
-- Managed Java dependency: `com.huaweicloud:esdk-obs-java-bundle:3.26.9` (brings `log4j-api` / `log4j-core` transitively)
+- Managed Java dependencies: `com.huaweicloud:esdk-obs-java:3.26.9` with `jackson-core`/`jackson-databind` 2.21.10, `jackson-annotations` 2.21 and `log4j-api`/`log4j-core` 2.25.6. The SDK also brings `okhttp`, `okio` and `kotlin-stdlib` transitively. The unshaded SDK is used instead of `esdk-obs-java-bundle` so that jackson can be kept up to date (the bundle embeds its own copy).
 - UI pages (not bundled in the package, present in every Mendix 10.24 app created from the standard template):
   - Atlas Core 3 (`Atlas_Core.Atlas_Default`, `Atlas_Core.PopupLayout`)
   - Data Widgets ≥ 3.0.0 (Data grid 2 + Text filter)
@@ -90,6 +90,12 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 - `ReadOnly` - Browse buckets and objects, download, share links
 
 ## Release notes
+### v4.0.1 (Mendix 10.24) — security update
+- Replaced `esdk-obs-java-bundle` 3.26.9 with the unshaded `esdk-obs-java` 3.26.9 (same SDK version), so its jackson can be upgraded.
+- Declared `jackson-core` / `jackson-databind` 2.21.10, `jackson-annotations` 2.21 and `log4j-api` / `log4j-core` 2.25.6.
+- Fixes the 8 known vulnerabilities left in 4.0.0: CVE-2026-68497, CVE-2026-89407, CVE-2026-89425, CVE-2026-91776, CVE-2026-91777, CVE-2026-19032, CVE-2026-83557 (jackson) and CVE-2026-49844 (log4j-api). A Trivy scan of the resolved jars reports none.
+- No model, page or API changes. When upgrading from 4.0.0, let Studio Pro synchronize the Java dependencies (it removes the old bundle jar from `vendorlib/`).
+
 ### v4.0.0 (Mendix 10.24) — Marketplace release
 Published to the Marketplace as 4.0.0, because 3.0.x is the Mendix 9 line there. It contains everything in the internal builds 3.0.0–3.3.0 below.
 
