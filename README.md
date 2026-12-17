@@ -30,20 +30,21 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 ## Compatibility
 | Mendix version | Package | Java libraries |
 |---|---|---|
-| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v3.2.0.mpk` | Managed Java dependency (`com.huaweicloud:esdk-obs-java-bundle:3.26.9`), resolved by Studio Pro into `vendorlib/` |
-| 9.x | `release/HuaweiOBSConnector_mx9_v2.0.4.mpk` | Jars in `userlib/` (`.RequiredLib`) |
+| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v4.0.0.mpk` | Managed Java dependency (`com.huaweicloud:esdk-obs-java-bundle:3.26.9`), resolved by Studio Pro into `vendorlib/` |
+| 9.x | Marketplace 3.0.1 (`release/HuaweiOBSConnector_mx9_v2.0.x.mpk` in this repo) | Jars in `userlib/` (`.RequiredLib`) |
 | 8.x / 7.x | `release/HuaweiOBSConnector_mx8_*.mpk`, `_mx7_*.mpk` | Jars in `userlib/` |
 
 ## Installation and Configuration
-1. Import the connector module (`.mpk`) into your app (Mendix 10.24.16 or later for v3.x).
+1. Import the connector module (`.mpk`) into your app (Mendix 10.24.16 or later for v4.x).
 2. Studio Pro resolves the module's managed Java dependency automatically (declared in the module's *Settings ▸ Java Dependencies*, downloaded into `vendorlib/`). No jars need to be copied to `userlib`.
 3. Add the `HuaweiOBSConnector.Config_Overview` page to navigation and assign the module roles (`Administrator` for configuration and upload/delete, `ReadOnly` for browsing).
 4. Create a connection with your `Access Key / Secret Key`, pick or add a region (see the [endpoint reference](https://developer.huaweicloud.com/intl/en-us/endpoint?OBS)) and click **Test connection**.
 
-### Upgrading from v2.x (Mendix 9)
+### Upgrading from the Mendix 9 version (Marketplace 3.0.x / repo v2.x)
 - Remove the old jars from `userlib/` that are marked `*.HuaweiOBSConnector.RequiredLib` (`esdk-obs-java-bundle-*.jar`, `jmimemagic-*.jar`, `log4j-api-*.jar`, `log4j-core-*.jar`) together with their `.RequiredLib` files, to avoid duplicate classes.
 - `jmimemagic` and `commons-io` are no longer used: the MIME type is detected with the JDK.
 - Java 11 is not supported by Mendix 10.24; set *App Settings ▸ Runtime ▸ Java version* to Java 17 or 21 (the test app uses Java 21).
+- The pages were rebuilt. If you copied or changed the module's pages, re-apply your changes after the upgrade. `Region_NewEdit` now takes a second parameter, `HuaweiConfig`.
 
 ## Dependencies
 - Managed Java dependency: `com.huaweicloud:esdk-obs-java-bundle:3.26.9` (brings `log4j-api` / `log4j-core` transitively)
@@ -54,6 +55,7 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
   - Image ≥ 1.4.3
 
 ## Features
+### Java actions
 - ListBuckets - List of Buckets
 - ListPrefixes - List of Prefixes
 - ListObjects - List of Objects
@@ -64,7 +66,51 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 - ValidateConnection - Test the credentials and endpoint of a configuration
 - GenerateSignedUrl - Create a temporary signed URL to download (GET) or upload (PUT) an object directly from/to OBS without credentials. Validity is set per call; the Explorer's **Share link** uses the constant `SignedUrlExpirySeconds` (default 3600 seconds)
 
+### JavaScript actions
+- JS_CopyToClipboard - Copy a text to the clipboard and show a short toast message
+- JS_OpenUrl - Open a URL in a new browser tab
+
+### Pages (OBS Explorer)
+- `Config_Overview` - Connections: create, edit, test and delete connections; open the explorer
+- `HuaweiConfig_NewEdit` / `Region_NewEdit` - Connection form with credentials and region; a new region is selected automatically
+- `Explorer_Overview` - Browse buckets, filter by prefix, open folders, and upload, download, share (signed URL) and delete objects. Files above `LargeUploadThresholdMB` are uploaded with `UploadLargeObject`
+- `SignedUrl_View` - Share link with **Copy link** and **Download via link**. OBS always serves objects from the default bucket domain as a download (`Content-Disposition: attachment`), so links do not preview in the browser
+
+### Constants
+| Constant | Default | Purpose |
+|---|---|---|
+| `SignedUrlExpirySeconds` | 3600 | Validity of the Explorer's share links |
+| `LargeUploadThresholdMB` | 100 | Above this size the Explorer uses `UploadLargeObject` |
+| `UploadTaskNum` | 5 | Parallel parts for `UploadLargeObject` |
+| `DomainName` | myhuaweicloud.com | Domain used to build endpoints from a region ID |
+| `LogNode` | HuaweiOBS | Log node name used by the Java actions |
+
+### Module roles
+- `Administrator` - Manage connections and regions; upload and delete objects
+- `ReadOnly` - Browse buckets and objects, download, share links
+
 ## Release notes
+### v4.0.0 (Mendix 10.24) — Marketplace release
+Published to the Marketplace as 4.0.0, because 3.0.x is the Mendix 9 line there. It contains everything in the internal builds 3.0.0–3.3.0 below.
+
+### v3.3.0 (Mendix 10.24)
+- Redesigned UI with the module's own styles (`themesource/huaweiobsconnector/web/main.scss`, all classes prefixed `obs-`). No new Marketplace widgets are needed.
+  - Connections: compact header, one search on the connection name, region badge, and icon-only Test/Edit/Delete buttons with tooltips.
+  - Connection form: Credentials and Region sections; Test connection on the left, Cancel/Save on the right.
+  - Explorer: header with a back link and a region badge; a scrolling bucket list with a count and the selected bucket highlighted; a search box with its icon inside the field; folders as chips; an object table with a storage-class badge, date and time, evenly spaced action icons and an object count.
+  - Upload and Share link pop-ups restyled. Share link has **Copy link** (copies the URL and shows a short toast) and **Download via link**.
+- New JavaScript actions `JS_CopyToClipboard` and `JS_OpenUrl`, used by the nanoflows `ACT_SignedUrl_Copy` and `ACT_SignedUrl_Open`.
+- `Explorer` (non-persistent) has new attributes `BucketCount` and `ObjectCount`.
+- Upload and delete no longer show a blocking success message; the list refreshes instead. Errors are still shown.
+- Note: OBS always serves objects from the default bucket domain with `Content-Disposition: attachment`, even when `response-content-disposition=inline` is requested, so signed links download the file rather than preview it.
+
+### v3.2.1 (Mendix 10.24)
+- Connection form: a region created with **New region** is selected on the connection straight away. `Region_NewEdit` now takes the `HuaweiConfig` as a second parameter; it is saved by `ACT_Region_SaveAndSelect` and opened by `ACT_HuaweiConfig_NewRegion`.
+- The `AccessControlList` enumeration has readable captions (Private, Public read, …). Enumeration values are unchanged.
+- Explorer: the Folders panel refreshes after an upload or a delete, and no longer shows an empty root entry (use **Clear** to go back to the bucket root). The `ListPrefixes` Java action is unchanged.
+- Upload pop-up: the File label sits above the field, like the other fields.
+- Tested end to end against a real OBS bucket: test connection, upload (single and multipart), list, download, delete.
+
 ### v3.2.0 (Mendix 10.24)
 - New: `UploadLargeObject` Java action for files above 5 GB (resumable multipart upload with checkpoint; part size calculated automatically within the OBS 10,000-part limit).
 - New constants: `LargeUploadThresholdMB` (default 100 — the Explorer uses `UploadLargeObject` above this size) and `UploadTaskNum` (default 5 parallel parts).
