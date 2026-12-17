@@ -1,0 +1,808 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.7",
+  "version" : 1,
+  "metadata" : {
+    "tools" : {
+      "components" : [
+        {
+          "type" : "application",
+          "author" : "CycloneDX",
+          "name" : "cyclonedx-gradle-plugin",
+          "version" : "3.4.1"
+        }
+      ]
+    },
+    "component" : {
+      "type" : "application",
+      "bom-ref" : "pkg:maven/com.mendix/temp@1.0.0?project_path=%3A",
+      "group" : "com.mendix",
+      "name" : "temp",
+      "version" : "1.0.0",
+      "purl" : "pkg:maven/com.mendix/temp@1.0.0?project_path=%3A",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/peeradech/huawei-obs-connector.git"
+        }
+      ]
+    }
+  },
+  "components" : [
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?type=jar",
+      "group" : "com.fasterxml.jackson.core",
+      "name" : "jackson-annotations",
+      "version" : "2.21",
+      "description" : "Core annotations used for value types, used by Jackson data binding package.",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "e0d0c3e7300954f73e43c67d933aaea4"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "b1bc1868bf02dc0bd6c7836257a036a331005309"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "53ca085f4a150f703f49e1aabd935bd03b43e1ea3d55d135438292af22cef56b"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "d832a99867acc2d5afb2596da760c50e6a6b54c1bbc8e6c4186f267a16e1d55c7a916ef8b034ad6b277c41e3342b91dcdc2e3dcea8bdccfe89e7c147894591be"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "d6782d188a72b2bb96e4b595343e783012b3f98c30f7b9950244c21739334509"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "b648f1e9ffe818227d53fbde409e61858ac22d3f78705eaf08065587ed512c9b33b0f5e2222356bfb33fb2973bb5a3184e31d2a7099f8fc8d2fd23eb4612a4bf"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "30b15d68f8da6f6c26aa9f6c95d09152b6c1a8092cd976cf600d63d1751509a73865f937e0ad97d8d55bf20f6a749b44"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "5205b51f6ed689cf31b58b98a61ca9e17a439c15d669dcb408ec4d430e77ac9ac57d39d5ca1f9973e8d184f6dd57ec4f"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/FasterXML/jackson-annotations"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.10?type=jar",
+      "group" : "com.fasterxml.jackson.core",
+      "name" : "jackson-core",
+      "version" : "2.21.10",
+      "description" : "Core Jackson processing abstractions (aka Streaming API), implementation for JSON",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "ec35cce2bcad99e96269e1bdace5fad1"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "73604d3947634745c6d9af185581268fbb3483ff"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "2b6b26c0191ec1f6c65229cbaadc14714066f1602b619420d9d619e42ffb68b7"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "96f08f84599d612a35b63e9ea9d436c4a86c0d9909d87349184f7b94cca253165b53e5fec1232ef75a31abb0dd25479e4828a8130db3a43b94f23d1bdd55d029"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "392f35814d9cec1e2caa68e6d79d55fa0e9c92daae7464423ff09a0341135727"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "bfd9f035da5098fd7aff5130314ceff1c6f78e39b020bc077cd8de720da5c19f9d6965d45c5df097ec074cf12697d4c5788073bc1344037d3d02deeb86871c49"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "7db60bed358338c508d3d682dfb8e868a2cd69bdfd2d963b803822572e1bcd4e9dd87fe563e123c11293fe79fbe30e30"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "279f693b5825d311df572c250ecab4e7b52e2087e762a0005310a450a3a9dd0e0693ffe09b1ef6e25c2ef1195ad70798"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.10?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/FasterXML/jackson-core"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.10?type=jar",
+      "group" : "com.fasterxml.jackson.core",
+      "name" : "jackson-databind",
+      "version" : "2.21.10",
+      "description" : "General data-binding functionality for Jackson: works on core streaming API",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "cce7453058bf9d8044155a69c7843047"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "7ec4877db01a5e71e0867791834ec821638f78d3"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "5cbec414f9ca96c0426fb34ec1620bb5e22e7a1e8c4270105625aaa1da0fa635"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "c2c3c9ce0427fbf5096dc9bb8f9bea7c78152463fa8d2b132444f1253d986226dd46fe0fbd29747b4044b5016d90b131cc836a1c66c9eeae1981a9de903030cd"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "968a07e92dc6abf7a6aec0e20e05880103020e52ffa8f76b5f5bf9bd5b963f0b"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "155ccd6f3c677741334df55402e1afe1f3295842c09f986456e118991907fe7126b0a11eb97e353cfc0feee8dbad9f644bf3174de66f6b6af65b51c40daa1ee3"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "dd333e4744399d8187d0b628dc3debecfc709299b8fbc637a6439307f6fcaf95765981e24b9289bf2e9649d9f18e0746"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "10e885c052d0db50c1df6fce6067e1634cf15de92f03095123fc21f54ff60cc0396edc8f5eda25493ef15328c61a5abb"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.10?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/FasterXML/jackson-databind"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.fasterxml.jackson/jackson-bom@2.21.10?type=pom",
+      "publisher" : "FasterXML",
+      "group" : "com.fasterxml.jackson",
+      "name" : "jackson-bom",
+      "version" : "2.21.10",
+      "description" : "Bill of Materials pom for getting full, complete set of compatible versions of Jackson components maintained by FasterXML.com",
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.fasterxml.jackson/jackson-bom@2.21.10?type=pom",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "http://fasterxml.com/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/FasterXML/jackson-bom"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.huaweicloud/esdk-obs-java@3.26.9?type=jar",
+      "group" : "com.huaweicloud",
+      "name" : "esdk-obs-java",
+      "version" : "3.26.9",
+      "description" : "The HuaweiCloud OBS SDK for Java used for accessing Object Storage Service",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "876b5ca8e9120851a574cec10fa716c1"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "a89968c1dbdc41b3d696c1f0de97551836038d0a"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "dfd408cfbe2381fdb38bba47005cd4bdfaa676e6e53362dcb91bfd8c22b73ac5"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "5b44e41d734ec62f00a698dcacc8683aa63c665818f06b48ad038975b3c37c8c6091ca72d0c9d744d45caa8df535f362bfd9135b0c9beea10a0ab4e2b1dd0832"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "8839dfce12d456a56adb1de2180a5c958b242bdbbe7a5f03013f9ebde1406166"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "9ded12abda6841cae529f6958f7e4d1412d8ff5cbb41fa677dc55d116ea459e5601a2024d9a056158e1cea4b9b61f70b39dd8d8a4bd74e0431b230b818ba546a"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "e5b81d6917017d8f3b077ddbe1f5d7be3dfce0fbfb3e506f6cb38bb33a27bdb7e6c010276368f546b5c29ea4a9b2665f"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "e13223007e242873a3facdb99d538dc3838b50e0d8c221930fa22b5af11b155e69bc4dbba65705b02265f8613cbe6660"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.huaweicloud/esdk-obs-java@3.26.9?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/huaweicloud/huaweicloud-sdk-java-obs"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.0?type=jar",
+      "group" : "com.squareup.okhttp3",
+      "name" : "okhttp-jvm",
+      "version" : "5.3.0",
+      "description" : "Square’s meticulous HTTP client for Java and Kotlin.",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "c067ff0fba17a6bc41fcf9ebdaa96ae7"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "6c64103d4b99cf95a4498872adc1075de580a30b"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "7d6033eea0eb0045615e36bd5a250f2e0320885ffedb99d5c27a85e6f5f2f8ec"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "5faabc492c7cf4c4f303c27142c5a05699a4201695424ff7ab3a4af2126bc396d3665337e618dc909c63cf73777e724a1bf202c1bc195f44b39f3a66cbf41578"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "fed47be89034dad0f31eb40e04dafba856bec3aff0b4026ee4726ed709e2513e"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "51fc87fed1164a8358de3a8f45577911c60d8034232a59a3ee9739790b8476bb2173ee55b1b5c10183af190bbe2874503ba561602406ed2e51e6abb8a8082add"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "3896e2b4363ae838acfd192732c23c3f83dfc1391249ad3ad747fa6a5d701b30a6d9a3c67f9a4c17b166f0379c647516"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "aaec8263dc655c59bb99797127323a91b931e251cf9cdb53685223f5f59b92e992a4d46d2cdaadb4b28f5a2fd8408c9d"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.0?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/square/okhttp"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.squareup.okio/okio-jvm@3.16.2?type=jar",
+      "group" : "com.squareup.okio",
+      "name" : "okio-jvm",
+      "version" : "3.16.2",
+      "description" : "A modern I/O library for Android, Java, and Kotlin Multiplatform.",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "21c1d9f0d74713d686ce987e411ef4bb"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "243d8d1d6fce5571f38bda712b3caf8759b4af93"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "a0a9f1abfb90c0a37b9c847cea39fff26d15f39253f5175632cdb948c96318d0"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "694efa588be1da28765f799cfe41a7018f6a26406c4cef93460813f3007178e42e90a992b7af3c00d535e28bc64cfc4f75580cc30614a96c852c438b87dce7a3"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "8c36abb873f570e6c901edb061a431356606738a2c71baec5ec07db753f9c9c9"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "6f16e300d477b81bf4a0f5ebcd38b11b8327a03b172a34981f907ebddf5f310c759221c7229faa1933c95adc9568429378cc7c83ffddf6a3e4c8e46709c67f4a"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "d7d6e81b6e65e80e8709fd4f98740143f5e6a44de1c545df5a1c4e3a683dc64bc4e32db0698df78e546592f440407023"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "7865695b2fb2c127fc745d8240ce5ff8f249c1c649ed8166e877d41b73d52de1b825d762600a0f92b22ca61e9411dd70"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.squareup.okio/okio-jvm@3.16.2?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/square/okio/"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.squareup.okio/okio@3.16.2?type=pom",
+      "group" : "com.squareup.okio",
+      "name" : "okio",
+      "version" : "3.16.2",
+      "description" : "A modern I/O library for Android, Java, and Kotlin Multiplatform.",
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.squareup.okio/okio@3.16.2?type=pom",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/square/okio/"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.6?type=jar",
+      "group" : "org.apache.logging.log4j",
+      "name" : "log4j-api",
+      "version" : "2.25.6",
+      "description" : "The logging API of the Log4j project. Library and application code can log through this API. It contains a simple built-in implementation (`SimpleLogger`) for trivial use cases. Production applications are recommended to use Log4j API in combination with a fully-fledged implementation, such as Log4j Core.",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "38503dad098e0b0b03f44a388b1c6ddf"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "89d781601debf0c6c8139ef18e57edcca60f86e5"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "601f1c52f6a0faf547917a70f488f7207cd18f201f3592b267bea42da7424a54"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "4836efbdbcc16fc582bf58574caaf15490001a39151deb6baf795b3cec309109168018422a72dc5f7636977e0d0e694db89fc503ddd936b028bd733047b614e0"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "6ee95e45acdef284e619e009944aaf7d969e2403e1b34d7856fee84ec8dd0034"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "8d7fe2435df88d26afb8e4eb31a53b39bb0f403621bae0b101e59b417ab5eae62a0d66028e9e3811bf7cb063cd9e5146d95a6a5fd4fe5f0a5db64997ce8ac640"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "9b0798c273a5f46d223935670e85f71cad0b95ca85c61eec6a08730d3a137da0a107abce1cc6a74c9b7ea5bf04014e27"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "93e9e80bd9d8137902941daaf0c2c041809a3a2cce656f8c5313411a02412a5cf9c0a82325bb611d5f1b5a3bff8ae008"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.6?type=jar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.6?type=jar",
+      "group" : "org.apache.logging.log4j",
+      "name" : "log4j-core",
+      "version" : "2.25.6",
+      "description" : "A versatile, industrial-grade, and reference implementation of the Log4j API. It bundles a rich set of components to assist various use cases: Appenders targeting files, network sockets, databases, SMTP servers; Layouts that can render CSV, HTML, JSON, Syslog, etc. formatted outputs; Filters that can be configured using log event rates, regular expressions, scripts, time, etc. It contains several extension points to introduce custom components, if needed.",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "6627c8e39fd06e7a385963b7653c8776"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "a79239bdad7a07dc156cba61d4a85969fd98b14d"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "743a2167087f215799e6db0473c2360a1cd9660392215f440ea7d599676970c8"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "909db23664ecc9b9ee784cb56e5ec3770cbe537e230025f88b70f09865458644972c5a3e9507fceccd39280193b2ec3d33d0344db353c4c53fe623e3f73c42cf"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "1930eaa7d9ad9da77311f62cca9f19f3329f8ab0890e572d9a98bd3fee244ce2"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "2268cf1273dc1968f3dd29da28fbcdae7b9489d419645d84b33a6bc4b0e20d36e7e4ae562f1f36d0696309ecb13eb93113137f9560b6752cda88d837c66f018d"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "961b889fe9d8cd1718902096159885fce737d573213cd632057a6545305348712e4a25a13ff4fc47ff3b71271258e668"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "97e8cd046c41f009e632804d73627000071bbde49837a01ee566e82da8b48594ea008723baa1f35dab62631883f5d8e3"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.6?type=jar",
+      "modified" : false,
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21?type=jar",
+      "group" : "org.jetbrains.kotlin",
+      "name" : "kotlin-stdlib",
+      "version" : "2.2.21",
+      "description" : "Kotlin Standard Library",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "493bc156c79fe10064e9f6b605c8297c"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "fa374a986e128314c3db00a20aae55f72a258511"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "6558a3d233da56a20934b32159f9db5f86ed5816ef098f78a2c223dc6abb79dd"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "cb7f62e2eb4c13f7a9873876f19d9dcb69c33d5e963c7cd87178f3789d65f29d2b6cf697573c04758428d2da6e26f2fdd3f0af46dedd8d04ad81d331e95859d7"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "549cfd1201fc8d9eb65e363391f21d7610636d0f44fae374983becd60350632d"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "0709855aa95e76440e2dae29dd99bbd2e1be57281b5b023bb4431ec72417d82275f0e335ba5423f5f8a85ae95624668becf3797f4785b538db84a1063d4da296"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "09ed380b932f8efc46a516dbe0d92685bf7f3a3096eaa1c041125651b56735457280020f9f6df060e645ac6ee9e7caa1"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "5b2bb7b3d977588b8b47f98d8572c1985350a6672d65576973bc410039855ede15934118058fa1bd8ad8841d29e68c61"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/JetBrains/kotlin"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.jetbrains/annotations@13.0?type=jar",
+      "group" : "org.jetbrains",
+      "name" : "annotations",
+      "version" : "13.0",
+      "description" : "A set of annotations used for code inspection support and code documentation.",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "f4fb462172517b46b6cd90003508515a"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "919f0dfe192fb4e063e7dacadee7f8bb9a2672a9"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "5622d0ffe410e7272e2bb9fae1006caedeb86d0c62d2d9f3929a3b3cdcdef1963218fcf0cede82e95ef9f4da3ed4a173fa055ee6e4038886376181e0423e02ff"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "b4a80ea81c4bc7e364e07981465f547e8ed83031806eaf3b97dfb38f894f5b6f"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "15b23bce818b4399b334dd632eb85de5a1b70c47fb9260561e70b1f726211c83bddbc957f3b4c32a1d8c687f9bc6c38d0a638c731cb5daf5b619aa725d6050c2"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "6bcde3a6e471d416522e6288474bc4f9115e2e8abf8ce5d300829bee4aa98dff73be7d8c6f0607f3d6d423c7f5abbf90"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "f4d5a5d5a76b24c4751c8c52f2879b097d2430c3571c59b4630e8c871c9bdb08e24e803a14c24fc8d3378417f29b7244"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.jetbrains/annotations@13.0?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "distribution",
+          "url" : "http://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/JetBrains/intellij-community"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "cdx:maven:package:test",
+          "value" : "false"
+        }
+      ]
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?type=jar",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.10?type=jar",
+      "dependsOn" : [
+        "pkg:maven/com.fasterxml.jackson/jackson-bom@2.21.10?type=pom"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.10?type=jar",
+      "dependsOn" : [
+        "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?type=jar",
+        "pkg:maven/com.fasterxml.jackson/jackson-bom@2.21.10?type=pom",
+        "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.10?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.fasterxml.jackson/jackson-bom@2.21.10?type=pom",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/com.huaweicloud/esdk-obs-java@3.26.9?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.6?type=jar",
+        "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?type=jar",
+        "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.10?type=jar",
+        "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.0?type=jar",
+        "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.10?type=jar",
+        "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.6?type=jar",
+        "pkg:maven/com.squareup.okio/okio-jvm@3.16.2?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.mendix/temp@1.0.0?project_path=%3A",
+      "dependsOn" : [
+        "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.6?type=jar",
+        "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?type=jar",
+        "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.10?type=jar",
+        "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.10?type=jar",
+        "pkg:maven/com.huaweicloud/esdk-obs-java@3.26.9?type=jar",
+        "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.6?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.3.0?type=jar",
+      "dependsOn" : [
+        "pkg:maven/com.squareup.okio/okio@3.16.2?type=pom",
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.squareup.okio/okio-jvm@3.16.2?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.squareup.okio/okio@3.16.2?type=pom",
+      "dependsOn" : [
+        "pkg:maven/com.squareup.okio/okio-jvm@3.16.2?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.6?type=jar",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.6?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.6?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.jetbrains/annotations@13.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.jetbrains/annotations@13.0?type=jar",
+      "dependsOn" : [ ]
+    }
+  ]
+}

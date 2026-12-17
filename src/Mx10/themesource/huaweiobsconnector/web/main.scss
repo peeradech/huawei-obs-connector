@@ -1,0 +1,543 @@
+@import '../../../theme/web/custom-variables';
+
+// Huawei OBS Connector — module styles. All classes are prefixed with obs- so they do not clash with the app theme.
+// Colours fall back to Atlas defaults when the app does not define the CSS variables.
+
+$obs-primary: var(--brand-primary, #264ae5);
+$obs-danger: var(--brand-danger, #e33f4e);
+$obs-text: var(--font-color-default, #0a1325);
+$obs-muted: var(--font-color-detail, #6c717e);
+$obs-border: #e7e8ea;
+$obs-subtle: #f5f6f8;
+$obs-radius: 8px;
+
+// ---------- Page ----------
+.obs-page {
+    padding: 24px 24px 32px;
+}
+// Icon images: the image viewer is 100% wide by default, keep it to the icon size.
+.mx-image-viewer.obs-bucket-icon,
+.mx-image-viewer.obs-file-icon,
+.mx-image-viewer.obs-search-icon,
+.mx-image-viewer.obs-empty-icon {
+    width: auto !important;
+    flex: 0 0 auto;
+    line-height: 1;
+}
+.obs-bucket-icon .mx-icon-lined,
+.obs-file-icon .mx-icon-lined {
+    font-size: 18px !important;
+}
+.obs-empty-icon .mx-icon-lined {
+    font-size: 44px !important;
+}
+
+// ---------- Page header ----------
+.obs-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+
+    h1, h2, h3 {
+        margin: 0;
+        font-weight: 600;
+    }
+    p {
+        margin: 4px 0 0;
+        color: $obs-muted;
+    }
+}
+.obs-header-actions {
+    display: flex;
+    gap: 8px;
+}
+.obs-backlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 13px;
+    .btn {
+        padding: 0;
+    }
+}
+
+// ---------- Cards ----------
+.obs-card {
+    background: #fff;
+    border: 1px solid $obs-border;
+    border-radius: $obs-radius;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(10, 19, 37, 0.04);
+}
+.obs-card--flush {
+    padding: 0;
+    overflow: hidden;
+}
+.obs-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+
+    > .obs-icon-btn:last-child {
+        margin-left: auto;
+    }
+
+    h4, h5 {
+        margin: 0;
+        font-weight: 600;
+    }
+}
+.obs-section-title {
+    margin: 8px 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $obs-muted;
+}
+.obs-section-title--spaced {
+    margin-top: 24px;
+}
+.obs-hint {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: $obs-muted;
+}
+
+// ---------- Badges ----------
+.obs-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: $obs-subtle;
+    border: 1px solid $obs-border;
+    color: $obs-muted;
+    font-size: 12px;
+    line-height: 18px;
+    white-space: nowrap;
+}
+.obs-badge--primary {
+    background: rgba(38, 74, 229, 0.08);
+    border-color: rgba(38, 74, 229, 0.2);
+    color: $obs-primary;
+}
+.obs-badge--warning {
+    background: #fff6e5;
+    border-color: #ffe0a3;
+    color: #8a5a00;
+}
+
+// ---------- Text helpers ----------
+.mx-text.obs-mono,
+.obs-mono input,
+.obs-mono textarea {
+    font-family: SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 13px;
+}
+.obs-muted {
+    color: $obs-muted;
+}
+.obs-small {
+    font-size: 12px;
+}
+
+// ---------- Icon buttons ----------
+.obs-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+.btn.obs-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: $obs-muted;
+    box-shadow: none;
+
+    .glyphicon, .mx-icon-lined, .mx-icon-filled {
+        margin: 0;
+        font-size: 16px;
+    }
+    &:hover, &:focus {
+        background: $obs-subtle;
+        border-color: $obs-border;
+        color: $obs-primary;
+    }
+}
+.btn.obs-icon-btn--danger:hover,
+.btn.obs-icon-btn--danger:focus {
+    color: $obs-danger;
+    background: #fdecee;
+    border-color: #f8c9ce;
+}
+.btn.obs-btn-sm {
+    padding: 5px 12px;
+    font-size: 13px;
+}
+.btn .mx-icon-lined + span, .btn .glyphicon + span {
+    margin-left: 6px;
+}
+
+// ---------- Connections grid ----------
+.obs-grid {
+    // keep the column-selector cells (the grid layout counts them), hide only the button
+    .column-selector-content {
+        visibility: hidden;
+    }
+    .table {
+        border: 0;
+    }
+    .table .th {
+        background: $obs-subtle;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: $obs-muted;
+    }
+    .table .td {
+        align-items: center;
+    }
+}
+.obs-connection-name {
+    font-weight: 600;
+}
+
+// ---------- Empty states ----------
+.obs-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 16px;
+    color: $obs-muted;
+
+    .obs-empty-icon {
+        font-size: 40px;
+        color: #c3c7d0;
+        margin-bottom: 8px;
+    }
+    h4 {
+        margin: 0 0 4px;
+        color: $obs-text;
+        font-weight: 600;
+    }
+}
+
+// ---------- Explorer: buckets ----------
+.obs-bucket-list {
+    max-height: calc(100vh - 260px);
+    overflow-y: auto;
+    margin: 0 -8px;
+
+    .mx-listview > ul > li,
+    &.mx-listview > ul > li {
+        border: 0;
+        border-radius: 6px;
+        padding: 0;
+        margin: 2px 0;
+        cursor: pointer;
+    }
+    li:hover {
+        background: $obs-subtle;
+    }
+    li.selected {
+        background: rgba(38, 74, 229, 0.08);
+        .obs-bucket-name {
+            color: $obs-primary;
+        }
+    }
+    .mx-listview-empty {
+        color: $obs-muted;
+        padding: 12px 8px;
+    }
+}
+.obs-bucket {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+}
+.obs-bucket-icon {
+    flex: 0 0 auto;
+    color: $obs-primary;
+    font-size: 18px;
+}
+.obs-bucket-text {
+    min-width: 0;
+    > span {
+        display: block;
+    }
+}
+.obs-bucket-name {
+    display: block;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// ---------- Explorer: toolbar & search ----------
+.obs-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    h3 {
+        margin: 0;
+        font-weight: 600;
+        word-break: break-all;
+    }
+}
+.obs-toolbar-actions {
+    display: flex;
+    gap: 8px;
+}
+.obs-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.obs-search-field {
+    position: relative;
+    flex: 1 1 280px;
+
+    .obs-search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $obs-muted;
+        pointer-events: none;
+        z-index: 1;
+    }
+    .form-group {
+        margin: 0;
+    }
+    input.form-control {
+        padding-left: 36px;
+    }
+}
+
+// ---------- Explorer: folder chips ----------
+.obs-folders {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.obs-chips {
+    &.mx-listview > ul,
+    .mx-listview > ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+    }
+    &.mx-listview > ul > li,
+    .mx-listview > ul > li {
+        border: 0;
+        padding: 0;
+        background: none;
+    }
+    .mx-listview-empty {
+        display: none;
+    }
+    .mx-link,
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border: 1px solid $obs-border;
+        border-radius: 999px;
+        background: $obs-subtle;
+        color: $obs-text;
+        font-size: 13px;
+        text-decoration: none;
+
+        &:hover {
+            border-color: $obs-primary;
+            color: $obs-primary;
+        }
+    }
+}
+
+// ---------- Explorer: object table ----------
+$obs-cols: minmax(0, 1fr) 110px 170px 120px;
+
+.obs-table-head,
+.obs-row {
+    display: grid;
+    grid-template-columns: $obs-cols;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+}
+.obs-table-head {
+    background: $obs-subtle;
+    border-top: 1px solid $obs-border;
+    border-bottom: 1px solid $obs-border;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: $obs-muted;
+}
+.obs-table-title {
+    margin-bottom: 12px;
+}
+.obs-object-list {
+    &.mx-listview > ul > li,
+    .mx-listview > ul > li {
+        border: 0;
+        border-bottom: 1px solid $obs-border;
+        padding: 0;
+    }
+    li:hover {
+        background: #fafbfc;
+    }
+    .mx-listview-empty {
+        padding: 32px 12px;
+        text-align: center;
+        color: $obs-muted;
+        border: 0 !important;
+    }
+}
+.obs-cell-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+
+    .btn-link {
+        flex: 0 1 auto;
+        min-width: 0;
+        padding: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: $obs-text;
+        font-weight: 500;
+        &:hover {
+            color: $obs-primary;
+        }
+    }
+}
+.obs-file-icon {
+    color: $obs-muted;
+    font-size: 16px;
+}
+.obs-cell-right {
+    text-align: right;
+}
+@media (max-width: 767px) {
+    .obs-table-head {
+        display: none;
+    }
+    .obs-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        .obs-cell-date {
+            display: none;
+        }
+        .obs-cell-size {
+            text-align: right;
+        }
+        .obs-actions {
+            grid-column: 1 / -1;
+            justify-content: flex-start;
+        }
+    }
+}
+
+// ---------- Forms in pop-ups ----------
+.obs-form {
+    .mx-dataview-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        padding-top: 16px;
+        border-top: 1px solid $obs-border;
+
+        .btn {
+            margin: 0;
+        }
+    }
+    .obs-push {
+        margin-right: auto !important;
+    }
+}
+.obs-region-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+
+    > :first-child {
+        flex: 1 1 auto;
+    }
+    .btn {
+        margin-bottom: 15px;
+    }
+}
+.obs-upload-file {
+    .mx-fileinput {
+        border: 1px dashed #c3c7d0;
+        border-radius: $obs-radius;
+        padding: 10px;
+        background: $obs-subtle;
+    }
+}
+
+// ---------- Share link ----------
+.obs-form .mx-text.obs-badge {
+    margin: 4px 0 12px;
+}
+.obs-url textarea {
+    min-height: 110px;
+    background: $obs-subtle;
+    word-break: break-all;
+}
+
+// ---------- Toast (used by the JS_CopyToClipboard action) ----------
+.obs-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    z-index: 10000;
+    transform: translateX(-50%) translateY(20px);
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #0a1325;
+    color: #fff;
+    font-size: 14px;
+    box-shadow: 0 6px 24px rgba(10, 19, 37, 0.25);
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    &.obs-toast--show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
