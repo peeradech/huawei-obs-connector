@@ -61,8 +61,9 @@ public class GetObject extends UserAction<IMendixObject>
 		
 		String fileName = key.substring(key.lastIndexOf('/') + 1);
 		IMendixObject target = Core.instantiate(getContext(), fileDocumentType);
-		InputStream is = client.getObject(req).getObjectContent();
-		Core.storeFileDocumentContent(getContext(), target, fileName, is);
+		try (InputStream is = client.getObject(req).getObjectContent()) {
+			Core.storeFileDocumentContent(getContext(), target, fileName, is);
+		}
 		
 		return target;		
 		// END USER CODE

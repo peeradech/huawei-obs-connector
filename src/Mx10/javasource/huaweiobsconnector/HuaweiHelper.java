@@ -40,28 +40,70 @@ public class HuaweiHelper
 	public final static int MAX_KEYS_PER_REQUEST = 1000;
 	public final static String ENDPOINT_SUFFIX = Constants.getDomainName();
 	
-//	private static Map<String, StsClient> stsCache = new HashMap<>();
-	private static Map<String, ObsClient> obsCache = new ConcurrentHashMap<>();
-	
+	/** One ObsClient per configuration (ObsClient is thread-safe; the SDK recommends reusing a single instance). */
+	private static final Map<Long, CachedClient> obsCache = new ConcurrentHashMap<>();
+
 	private static AuthTypeEnum authType = AuthTypeEnum.OBS;
-	
+
+	/** A cached client plus the fingerprint of the settings it was built with. */
+	private static final class CachedClient {
+		final String fingerprint;
+		final ObsClient client;
+		CachedClient(String fingerprint, ObsClient client) {
+			this.fingerprint = fingerprint;
+			this.client = client;
+		}
+	}
+
 	public static ObsClient GetStsClient(HuaweiConfig config) throws CoreException {
 		if (config.getSelectedRegion() == null)
 			throw new CoreException("No region selected for OBS configuration '" + config.getIdentifier() + "'.");
 
 		final String endpoint = config.getSelectedRegion().getEndpoint();
-		// Key on every value that shapes the client, so edited credentials/regions take effect immediately.
-		final String cacheKey = String.join("|", String.valueOf(config.getIdentifier()), String.valueOf(config.getAccessKey()),
-				Integer.toHexString(String.valueOf(config.getSecretKey()).hashCode()), String.valueOf(endpoint));
+		final String accessKey = config.getAccessKey();
+		final String secretKey = config.getSecretKey();
+		final String fingerprint = sha256(String.join("\n", String.valueOf(accessKey), String.valueOf(secretKey), String.valueOf(endpoint)));
+		final long configId = config.getMendixObject().getId().toLong();
 
-		return obsCache.computeIfAbsent(cacheKey, k -> {
+		CachedClient cached = obsCache.compute(configId, (id, current) -> {
+			if (current != null && current.fingerprint.equals(fingerprint))
+				return current;
+			// Credentials or region changed (or first use): replace the client and release the old one.
+			if (current != null)
+				closeQuietly(current.client);
 			ObsConfiguration obsConfig = new ObsConfiguration();
 			obsConfig.setEndPoint(endpoint);
 			obsConfig.setAuthType(authType);
-			return new ObsClient(config.getAccessKey(), config.getSecretKey(), obsConfig);
+			return new CachedClient(fingerprint, new ObsClient(accessKey, secretKey, obsConfig));
 		});
+		return cached.client;
 	}
-	
+
+	/** Closes and forgets the cached client of a configuration, e.g. when the configuration is deleted. */
+	public static void evictClient(HuaweiConfig config) {
+		if (config == null) return;
+		CachedClient removed = obsCache.remove(config.getMendixObject().getId().toLong());
+		if (removed != null)
+			closeQuietly(removed.client);
+	}
+
+	private static void closeQuietly(ObsClient client) {
+		try {
+			client.close();
+		} catch (Exception e) {
+			LOGGER.warn("Failed to close ObsClient: " + e.getMessage());
+		}
+	}
+
+	private static String sha256(String value) {
+		try {
+			byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+			return java.util.HexFormat.of().formatHex(digest);
+		} catch (java.security.NoSuchAlgorithmException e) {
+			throw new IllegalStateException(e);
+		}
+	}
+
 	public static ObsObject getMxObsObject(IContext context, com.obs.services.model.ObsObject obj, String bucket) {
 		ObsObject mxObsObject = new ObsObject(context);
 		mxObsObject.setBucket(bucket);

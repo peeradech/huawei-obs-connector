@@ -65,33 +65,25 @@ public class PutObject extends UserAction<java.lang.Void>
 		HuaweiHelper.printConfig(config);
 		
 		ObsClient client = HuaweiHelper.GetStsClient(config);
-		InputStream is = Core.getFileDocumentContent(getContext(), file.getMendixObject());
 		ObjectMetadata metadata = new ObjectMetadata();
-		PutObjectRequest req = new PutObjectRequest();
+		initializeObjectMetadata(metadata);
 
-		try {
-			initializeObjectMetadata(metadata);
-			
+		try (InputStream is = Core.getFileDocumentContent(getContext(), file.getMendixObject())) {
 			HuaweiHelper.LOGGER.debug(String.format("PutObject request: Bucket name = %s, Object name = %s", this.bucket, this.key));
+			PutObjectRequest req = new PutObjectRequest();
 			req.setBucketName(this.bucket);
 			req.setObjectKey(this.key);
 			req.setInput(is);
 			req.setMetadata(metadata);
-			
+			// The ACL is sent with the upload itself; no separate setObjectAcl call is needed.
 			if (this.acl != null)
-			{
 				req.setAcl(HuaweiHelper.getACL(this.acl));
-			}
-			
+
 			client.putObject(req);
-			client.setObjectAcl(this.bucket, this.key, HuaweiHelper.getACL(this.acl));
 		} catch (ObsException obsEx) {
-			HuaweiHelper.LOGGER.error(String.format("Message: %s, Response: %s", obsEx.getErrorMessage(), obsEx.getResponseStatus()));
+			HuaweiHelper.LOGGER.error(String.format("PutObject failed: HTTP %s, code %s, message %s, request id %s",
+					obsEx.getResponseCode(), obsEx.getErrorCode(), obsEx.getErrorMessage(), obsEx.getErrorRequestId()));
 			throw obsEx;
-		} catch (Exception e) {
-			throw e;
-		} finally {
-			//client.close();
 		}
 		
 		return null;
