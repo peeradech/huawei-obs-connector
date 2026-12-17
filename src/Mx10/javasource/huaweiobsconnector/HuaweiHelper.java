@@ -36,6 +36,8 @@ public class HuaweiHelper
 	
 	public final static ILogNode LOGGER = Core.getLogger(Constants.getLogNode());
 	public final static String ENDPOINT_PREFIX = "obs";
+	/** OBS returns at most 1000 keys per ListObjects request. */
+	public final static int MAX_KEYS_PER_REQUEST = 1000;
 	public final static String ENDPOINT_SUFFIX = Constants.getDomainName();
 	
 //	private static Map<String, StsClient> stsCache = new HashMap<>();
@@ -73,6 +75,23 @@ public class HuaweiHelper
 		return mxObsObject;
 	}
 	
+	/**
+	 * Marker for the next ListObjects page: NextMarker from the response, else the last key of the page.
+	 * Returns null when the listing is complete or would not advance (protects against endless loops).
+	 */
+	public static String nextMarker(com.obs.services.model.ObjectListing listing, String lastKey, String currentMarker) {
+		if (!listing.isTruncated())
+			return null;
+		String next = listing.getNextMarker();
+		if (next == null || next.isEmpty())
+			next = lastKey;
+		if (next == null || next.isEmpty() || next.equals(currentMarker)) {
+			LOGGER.warn("ListObjects: listing is truncated but no next marker is available; stopping pagination.");
+			return null;
+		}
+		return next;
+	}
+
 	/** Human readable size, e.g. 1.4 MB. */
 	public static String formatSize(Long bytes) {
 		if (bytes == null) return "";

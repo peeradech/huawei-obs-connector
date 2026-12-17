@@ -54,25 +54,39 @@ public class ListObjects extends UserAction<java.util.List<IMendixObject>>
 		ObsClient client = HuaweiHelper.GetStsClient(config);
 		List<IMendixObject> mxObjects = new ArrayList<IMendixObject>();
 		
+		// maxObjects is the total number of objects to return; null or <= 0 means no limit.
+		final long limit = (this.maxObjects == null || this.maxObjects <= 0) ? Long.MAX_VALUE : this.maxObjects;
+
 		ListObjectsRequest request = new ListObjectsRequest(this.bucket);
-		request.setMaxKeys(this.maxObjects.intValue());
-		// Set folder isolators to slashes.
-		request.setDelimiter(this.prefix);
-		
+		// Prefix filters the keys (e.g. "images/2024/"); no delimiter, so objects in sub-folders are included.
+		if (this.prefix != null && !this.prefix.isBlank())
+			request.setPrefix(this.prefix.trim());
+
 		ObjectListing objectListing;
-		
 		do {
+			// OBS returns at most 1000 keys per request.
+			request.setMaxKeys((int) Math.min(HuaweiHelper.MAX_KEYS_PER_REQUEST, limit - mxObjects.size()));
 			objectListing = client.listObjects(request);
-			objectListing.getObjects().forEach(obj -> {
+
+			for (com.obs.services.model.ObsObject obj : objectListing.getObjects()) {
 				HuaweiHelper.LOGGER.trace(String.format("ObsObject:: Bucket: %s, Object key: %s, Size: %s"
 						, this.bucket
 						, obj.getObjectKey()
 						, obj.getMetadata().getContentLength()));
-				
+
 				mxObjects.add(HuaweiHelper.getMxObsObject(getContext(), obj, this.bucket).getMendixObject());
-			});
-		} while (objectListing.isTruncated());
-		
+				if (mxObjects.size() >= limit)
+					break;
+			}
+
+			// Continue from where this page ended (fall back to the last key if NextMarker is not returned).
+			String lastKey = objectListing.getObjects().isEmpty() ? null
+					: objectListing.getObjects().get(objectListing.getObjects().size() - 1).getObjectKey();
+			String nextMarker = HuaweiHelper.nextMarker(objectListing, lastKey, request.getMarker());
+			if (nextMarker == null) break;
+			request.setMarker(nextMarker);
+		} while (objectListing.isTruncated() && mxObjects.size() < limit);
+
 		return mxObjects;
 		// END USER CODE
 	}

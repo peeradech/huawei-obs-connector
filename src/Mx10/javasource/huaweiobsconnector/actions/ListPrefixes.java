@@ -51,13 +51,23 @@ public class ListPrefixes extends UserAction<java.util.List<IMendixObject>>
 		List<IMendixObject> mxObjects = new ArrayList<IMendixObject>();
 		ListObjectsRequest request = new ListObjectsRequest(this.bucket);
 		
-		request.setMaxKeys(1000);
-		// Set folder isolators to slashes.
+		request.setMaxKeys(HuaweiHelper.MAX_KEYS_PER_REQUEST);
+		// Set folder isolators to slashes: top-level "folders" come back as common prefixes.
 		request.setDelimiter("/");
-		ObjectListing objectListing = client.listObjects(request);
-		
+
+		List<String> commonPrefixes = new ArrayList<String>();
+		ObjectListing objectListing;
+		do {
+			objectListing = client.listObjects(request);
+			commonPrefixes.addAll(objectListing.getCommonPrefixes());
+			String lastKey = commonPrefixes.isEmpty() ? null : commonPrefixes.get(commonPrefixes.size() - 1);
+			String nextMarker = HuaweiHelper.nextMarker(objectListing, lastKey, request.getMarker());
+			if (nextMarker == null) break;
+			request.setMarker(nextMarker);
+		} while (objectListing.isTruncated());
+
 		prefixes.add("");
-		prefixes.addAll(objectListing.getCommonPrefixes());
+		prefixes.addAll(commonPrefixes);
 
 		prefixes.forEach(prefix -> {
 			HuaweiHelper.LOGGER.trace(String.format("Object key: %s", prefix));

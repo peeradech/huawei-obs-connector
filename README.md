@@ -30,7 +30,7 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 ## Compatibility
 | Mendix version | Package | Java libraries |
 |---|---|---|
-| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v3.0.0.mpk` | Managed Java dependency (`com.huaweicloud:esdk-obs-java-bundle:3.26.9`), resolved by Studio Pro into `vendorlib/` |
+| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v3.1.0.mpk` | Managed Java dependency (`com.huaweicloud:esdk-obs-java-bundle:3.26.9`), resolved by Studio Pro into `vendorlib/` |
 | 9.x | `release/HuaweiOBSConnector_mx9_v2.0.4.mpk` | Jars in `userlib/` (`.RequiredLib`) |
 | 8.x / 7.x | `release/HuaweiOBSConnector_mx8_*.mpk`, `_mx7_*.mpk` | Jars in `userlib/` |
 
@@ -61,8 +61,14 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 - GetObject - Get file from OBS
 - DeleteObject - Delete file from OBS
 - ValidateConnection - Test the credentials and endpoint of a configuration
+- GenerateSignedUrl - Create a temporary signed URL to download (GET) or upload (PUT) an object directly from/to OBS without credentials. Validity is set per call; the Explorer's **Share link** uses the constant `SignedUrlExpirySeconds` (default 3600 seconds)
 
 ## Release notes
+### v3.1.0 (Mendix 10.24)
+- Fixed: `ListObjects` used the prefix as delimiter, so prefix filtering did not work; it now filters by prefix.
+- Fixed: `ListObjects` / `ListPrefixes` did not page with markers — a bucket with more than 1000 objects looped forever. Both now page through all results; `maxObjects` is the total number of objects returned (empty or 0 = no limit).
+- New: `GenerateSignedUrl` Java action, `SignedUrlMethod` enumeration, `SignedUrlExpirySeconds` constant and a **Share link** button in the Explorer.
+
 ### v3.0.0 (Mendix 10.24)
 - Upgraded to Mendix 10.24.16 LTS / Java 21.
 - Replaced `userlib` jars with a managed Java dependency (`esdk-obs-java-bundle` 3.26.9).
