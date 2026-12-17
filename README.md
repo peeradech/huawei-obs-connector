@@ -30,7 +30,7 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 ## Compatibility
 | Mendix version | Package | Java libraries |
 |---|---|---|
-| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v3.1.2.mpk` | Managed Java dependency (`com.huaweicloud:esdk-obs-java-bundle:3.26.9`), resolved by Studio Pro into `vendorlib/` |
+| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v3.2.0.mpk` | Managed Java dependency (`com.huaweicloud:esdk-obs-java-bundle:3.26.9`), resolved by Studio Pro into `vendorlib/` |
 | 9.x | `release/HuaweiOBSConnector_mx9_v2.0.4.mpk` | Jars in `userlib/` (`.RequiredLib`) |
 | 8.x / 7.x | `release/HuaweiOBSConnector_mx8_*.mpk`, `_mx7_*.mpk` | Jars in `userlib/` |
 
@@ -57,13 +57,19 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 - ListBuckets - List of Buckets
 - ListPrefixes - List of Prefixes
 - ListObjects - List of Objects
-- PutObject - Upload file to OBS
+- PutObject - Upload file to OBS (single request, up to 5 GB)
+- UploadLargeObject - Upload large files (including > 5 GB) with resumable multipart upload (`uploadFile`). The file is first copied to the runtime temp directory, so the server needs **free temp space ≥ the file size**. On failure the temp and checkpoint files are kept; calling it again with the same FileDocument and key resumes the upload
 - GetObject - Get file from OBS
 - DeleteObject - Delete file from OBS
 - ValidateConnection - Test the credentials and endpoint of a configuration
 - GenerateSignedUrl - Create a temporary signed URL to download (GET) or upload (PUT) an object directly from/to OBS without credentials. Validity is set per call; the Explorer's **Share link** uses the constant `SignedUrlExpirySeconds` (default 3600 seconds)
 
 ## Release notes
+### v3.2.0 (Mendix 10.24)
+- New: `UploadLargeObject` Java action for files above 5 GB (resumable multipart upload with checkpoint; part size calculated automatically within the OBS 10,000-part limit).
+- New constants: `LargeUploadThresholdMB` (default 100 — the Explorer uses `UploadLargeObject` above this size) and `UploadTaskNum` (default 5 parallel parts).
+- The Explorer upload pop-up accepts files up to 10 GB.
+
 ### v3.1.2 (Mendix 10.24)
 - Deleting a `HuaweiConfig` now closes and removes its cached OBS client (after-delete event `ADe_HuaweiConfig` → Java action `EvictClient`), whichever way it is deleted.
 

@@ -134,6 +134,29 @@ public class HuaweiHelper
 		return next;
 	}
 
+	/** OBS multipart limits: at most 10,000 parts, each part 100 KB to 5 GB. */
+	public static final long MIN_PART_SIZE = 100L * 1024;
+	public static final long MAX_PART_SIZE = 5L * 1024 * 1024 * 1024;
+	public static final long DEFAULT_PART_SIZE = 9L * 1024 * 1024;
+	public static final int MAX_PARTS = 10000;
+
+	/**
+	 * Part size in bytes for uploadFile. A positive partSizeMB is used as given (clamped to the OBS limits);
+	 * otherwise it is at least 9 MB and large enough that the file fits in 10,000 parts.
+	 */
+	public static long resolvePartSize(Long partSizeMB, long fileSize) {
+		long partSize;
+		if (partSizeMB != null && partSizeMB > 0) {
+			partSize = partSizeMB * 1024 * 1024;
+		} else {
+			long minForPartCount = (fileSize + MAX_PARTS - 1) / MAX_PARTS;
+			partSize = Math.max(DEFAULT_PART_SIZE, minForPartCount);
+		}
+		if ((fileSize + partSize - 1) / partSize > MAX_PARTS)
+			partSize = (fileSize + MAX_PARTS - 1) / MAX_PARTS;
+		return Math.max(MIN_PART_SIZE, Math.min(MAX_PART_SIZE, partSize));
+	}
+
 	/** Human readable size, e.g. 1.4 MB. */
 	public static String formatSize(Long bytes) {
 		if (bytes == null) return "";
