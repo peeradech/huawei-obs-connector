@@ -27,13 +27,31 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 #### **Obtainting Access Keys (AK and SK)**
 - [Link](https://support.huaweicloud.com/intl/en-us/qs-obs/obs_qs_0005.html?utm_source=cce_Growth_map&utm_medium=display&utm_campaign=help_center&utm_content=Growth_map)
 
+## Compatibility
+| Mendix version | Package | Java libraries |
+|---|---|---|
+| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v3.0.0.mpk` | Managed Java dependency (`com.huaweicloud:esdk-obs-java-bundle:3.26.9`), resolved by Studio Pro into `vendorlib/` |
+| 9.x | `release/HuaweiOBSConnector_mx9_v2.0.4.mpk` | Jars in `userlib/` (`.RequiredLib`) |
+| 8.x / 7.x | `release/HuaweiOBSConnector_mx8_*.mpk`, `_mx7_*.mpk` | Jars in `userlib/` |
+
 ## Installation and Configuration
-1. Download this connector from the mendix Marketplace into your app.
-2. Add the `HuaweiConfig_Overview` page to navigation.
-3. Go to the configuration and Create a new configuration with your `Access Key/Secret Key` and you can add region by this [reference](https://developer.huaweicloud.com/intl/en-us/endpoint?OBS).
+1. Import the connector module (`.mpk`) into your app (Mendix 10.24.16 or later for v3.x).
+2. Studio Pro resolves the module's managed Java dependency automatically (declared in the module's *Settings ▸ Java Dependencies*, downloaded into `vendorlib/`). No jars need to be copied to `userlib`.
+3. Add the `HuaweiOBSConnector.Config_Overview` page to navigation and assign the module roles (`Administrator` for configuration and upload/delete, `ReadOnly` for browsing).
+4. Create a connection with your `Access Key / Secret Key`, pick or add a region (see the [endpoint reference](https://developer.huaweicloud.com/intl/en-us/endpoint?OBS)) and click **Test connection**.
+
+### Upgrading from v2.x (Mendix 9)
+- Remove the old jars from `userlib/` that are marked `*.HuaweiOBSConnector.RequiredLib` (`esdk-obs-java-bundle-*.jar`, `jmimemagic-*.jar`, `log4j-api-*.jar`, `log4j-core-*.jar`) together with their `.RequiredLib` files, to avoid duplicate classes.
+- `jmimemagic` and `commons-io` are no longer used: the MIME type is detected with the JDK.
+- Java 11 is not supported by Mendix 10.24; set *App Settings ▸ Runtime ▸ Java version* to Java 17 or 21 (the test app uses Java 21).
 
 ## Dependencies
-- Library Logging
+- Managed Java dependency: `com.huaweicloud:esdk-obs-java-bundle:3.26.9` (brings `log4j-api` / `log4j-core` transitively)
+- UI pages (not bundled in the package, present in every Mendix 10.24 app created from the standard template):
+  - Atlas Core 3 (`Atlas_Core.Atlas_Default`, `Atlas_Core.PopupLayout`)
+  - Data Widgets ≥ 3.0.0 (Data grid 2 + Text filter)
+  - Combo box ≥ 2.4.3
+  - Image ≥ 1.4.3
 
 ## Features
 - ListBuckets - List of Buckets
@@ -42,6 +60,17 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 - PutObject - Upload file to OBS
 - GetObject - Get file from OBS
 - DeleteObject - Delete file from OBS
+- ValidateConnection - Test the credentials and endpoint of a configuration
+
+## Release notes
+### v3.0.0 (Mendix 10.24)
+- Upgraded to Mendix 10.24.16 LTS / Java 21.
+- Replaced `userlib` jars with a managed Java dependency (`esdk-obs-java-bundle` 3.26.9).
+- Removed the `jmimemagic` and `commons-io` dependencies (JDK MIME detection).
+- Redesigned UI: connection overview with Data grid 2, connection form with region combo box, masked secret key and **Test connection**, and a new explorer (buckets, folders, object list with size/date, download, delete, upload).
+- Upload pop-up lets you choose the object key/folder and the access control (default **private**; previously uploads were always public-read). A key ending with `/` is a folder (file name appended); any other key is used as the full object key.
+- The OBS client cache is refreshed when the access key, secret key or region of a configuration change.
+- The secret key is no longer written to the trace log.
 
 ![Toolbox](https://github.com/peeradech/huawei-obs-connector/blob/e1736d520538be745e8c7646f07492904dc62be8/SCREENCAPTURE/SS_01_Toolbox.png)
 ## Know issues

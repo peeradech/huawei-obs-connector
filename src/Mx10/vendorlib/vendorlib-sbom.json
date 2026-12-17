@@ -1,0 +1,210 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.4",
+  "version" : 1,
+  "metadata" : {
+    "tools" : [
+      {
+        "vendor" : "CycloneDX",
+        "name" : "cyclonedx-gradle-plugin",
+        "version" : "1.10.0"
+      }
+    ],
+    "component" : {
+      "type" : "application",
+      "bom-ref" : "pkg:maven/com.mendix/temp@1.0.0?type=jar",
+      "group" : "com.mendix",
+      "name" : "temp",
+      "version" : "1.0.0",
+      "purl" : "pkg:maven/com.mendix/temp@1.0.0?type=jar"
+    }
+  },
+  "components" : [
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.4?type=jar",
+      "group" : "org.apache.logging.log4j",
+      "name" : "log4j-core",
+      "version" : "2.25.4",
+      "description" : "A versatile, industrial-grade, and reference implementation of the Log4j API. It bundles a rich set of components to assist various use cases: Appenders targeting files, network sockets, databases, SMTP servers; Layouts that can render CSV, HTML, JSON, Syslog, etc. formatted outputs; Filters that can be configured using log event rates, regular expressions, scripts, time, etc. It contains several extension points to introduce custom components, if needed.",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "62233cc04ded515e14b5fa4e88a9c5a9"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "b963c3d6bfdf05c61ad47a74e9f9295131607df2"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "10fee2c0485d54fa44ee75d314f6295508f7b932281873db61a91b88073200e6"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "fc61e84587c6c060f89f71faad6a547b1fbdeba706d795daa210df947b08092b039ed40b0c9a4b507fd6207d33f796870209e47ca62c1f224895d2deb7b415fe"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "1c097c50acd1577f0a7ea1a249f7aeaff0473c7ab0e67778ed7ab6566662b96401d9e24792c0a17dfc23128c54fb6258"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "0b2172d1dbbc3a8631c18da988819bcf01011c1abb1396057464ab5e910afa40bccb92128c2139672f3e81da2fa72147"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "98edd5c29d25bef661121f16472567908473362d42d1f1e7e76a9ad69a45a8cb"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "48891c8663657fc204af54e15c4773c8dbebc1597b4be635084f4a1a1d8687576e1df91258cb6e5933586dd3c6b6cb9fdbb2edbff3da9fba8c501ea514a64bb0"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.4?type=jar",
+      "modified" : false
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.4?type=jar",
+      "group" : "org.apache.logging.log4j",
+      "name" : "log4j-api",
+      "version" : "2.25.4",
+      "description" : "The logging API of the Log4j project. Library and application code can log through this API. It contains a simple built-in implementation (`SimpleLogger`) for trivial use cases. Production applications are recommended to use Log4j API in combination with a fully-fledged implementation, such as Log4j Core.",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "5efb17ae45b749c1fbfedb3d93375cfc"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "89ff2217b193fb187b134aa6ebcbfa8a28b018a9"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "c4b642a7f047275215de117e0e3847eb2c7711d84a0aa7433e7b3c096daf341d"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "e6d6a8ad6542f071978b46858063a1a6fa2a3709a69460078cab3cb57907c10cd7c0746b83af04d8284120c3382ebdbd1aeabda4c370041c187b903daf71a94b"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "81407c406cee0bcb5bb052fbf1ecd162487db17e7f3b84489a6e5e9da14688b3082020abb01c20d1adf36b2592999f36"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "c05228836eef3d6dc30f8210b81e2aa1a3bfb2960a34bde1e2b88f8fb3ce4cae21a1efe84e058553990fa60860916136"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "bde486cc1dee149bbdec58c97085367c299be5f06d4b2e068bd26be14c6fa4b9"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "7bb13130a717f744141f1eb1fe9c7f8653de41936d870467e54c81a9c828be6ba0e28e7f3b72696c0cdc9f93ee6c6a5e64e58c7310f78f21f0a482e483ee8082"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.4?type=jar",
+      "modified" : false
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/com.huaweicloud/esdk-obs-java-bundle@3.26.9?type=jar",
+      "group" : "com.huaweicloud",
+      "name" : "esdk-obs-java-bundle",
+      "version" : "3.26.9",
+      "description" : "The HuaweiCloud OBS Bundle SDK for Java used for accessing Object Storage Service, this SDK bundle includes third-party libraries and relocated to different namespaces",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "69c2e73e08abbc399157c360701028ee"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "f90c55afd8a2e8477daeda49dcd6c5bee4c33f7a"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "6652866ac1da09490c5910d40616192a32e07d30806b46a56cf63c70f72c0996"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "0125e1f9dfc812ec9680637499bfb8ea444f9fd74a1a1da7e7cdb279fde3aecf266c0ee6539fbd79f13e3930d0a7abbdad322c34ebaef7f261f80bcb8fa01037"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "e4a50d969c2c6b29e65c0e8e2e4ebe89b2ecd002621209ab79e28e73a6a1e52d47d3174ffddefe5c8c5d58cbf22ab378"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "bc5fb457e5c00137d06fd8dee3cc6a8cb7fed6fe9f7b2a3164c0de28c817169fe56e558eee4db0bec0557eba37731004"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "75f005d16aba690306cc761a420bbcef119d8a38f8a02506090cc657edc9cb16"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "470e861d318f6ba4d6fb6f8b41ebe2e17ceac580f6c96a3505992459025bd9f0db2e39fea1cb6d3b0d8dcc2cc6d40114a64d4dd036170263ba0de8c71f83a363"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/com.huaweicloud/esdk-obs-java-bundle@3.26.9?type=jar",
+      "modified" : false,
+      "externalReferences" : [
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/huaweicloud/huaweicloud-sdk-java-obs"
+        }
+      ]
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "pkg:maven/com.huaweicloud/esdk-obs-java-bundle@3.26.9?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.4?type=jar",
+        "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.4?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/com.mendix/temp@1.0.0?type=jar",
+      "dependsOn" : [
+        "pkg:maven/com.huaweicloud/esdk-obs-java-bundle@3.26.9?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.4?type=jar",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.4?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.4?type=jar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+package huaweiobsconnector;
+
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URLConnection;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import com.mendix.core.Core;
+import com.mendix.core.CoreException;
+import com.mendix.logging.ILogNode;
+import com.mendix.systemwideinterfaces.core.IContext;
+import com.obs.services.ObsClient;
+import com.obs.services.ObsConfiguration;
+import com.obs.services.model.AccessControlList;
+import com.obs.services.model.AuthTypeEnum;
+
+import huaweiobsconnector.proxies.HuaweiConfig;
+import huaweiobsconnector.proxies.ObsObject;
+import huaweiobsconnector.proxies.constants.Constants;
+
+/**
+ * HuaweiHelper is Utility for connect to OBS
+ * @author Peeradech W. (TBN Software Ltd.)
+ *
+ *
+ * @see Reference: 
+ * <ul>
+ * <li>Documentation - https://support.huaweicloud.com/intl/en-us/sdk-java-devg-obs/obs_21_0001.html</li>
+ * <li>Error - https://support.huaweicloud.com/intl/en-us/sdk-java-devg-obs/obs_21_2002.html</li>
+ * </ul>
+ */
+public class HuaweiHelper
+{
+	
+	public final static ILogNode LOGGER = Core.getLogger(Constants.getLogNode());
+	public final static String ENDPOINT_PREFIX = "obs";
+	public final static String ENDPOINT_SUFFIX = Constants.getDomainName();
+	
+//	private static Map<String, StsClient> stsCache = new HashMap<>();
+	private static Map<String, ObsClient> obsCache = new ConcurrentHashMap<>();
+	
+	private static AuthTypeEnum authType = AuthTypeEnum.OBS;
+	
+	public static ObsClient GetStsClient(HuaweiConfig config) throws CoreException {
+		if (config.getSelectedRegion() == null)
+			throw new CoreException("No region selected for OBS configuration '" + config.getIdentifier() + "'.");
+
+		final String endpoint = config.getSelectedRegion().getEndpoint();
+		// Key on every value that shapes the client, so edited credentials/regions take effect immediately.
+		final String cacheKey = String.join("|", String.valueOf(config.getIdentifier()), String.valueOf(config.getAccessKey()),
+				Integer.toHexString(String.valueOf(config.getSecretKey()).hashCode()), String.valueOf(endpoint));
+
+		return obsCache.computeIfAbsent(cacheKey, k -> {
+			ObsConfiguration obsConfig = new ObsConfiguration();
+			obsConfig.setEndPoint(endpoint);
+			obsConfig.setAuthType(authType);
+			return new ObsClient(config.getAccessKey(), config.getSecretKey(), obsConfig);
+		});
+	}
+	
+	public static ObsObject getMxObsObject(IContext context, com.obs.services.model.ObsObject obj, String bucket) {
+		ObsObject mxObsObject = new ObsObject(context);
+		mxObsObject.setBucket(bucket);
+		mxObsObject.setKey(obj.getObjectKey());
+		Long size = obj.getMetadata().getContentLength();
+		mxObsObject.setSize(size);
+		mxObsObject.setSizeLabel(formatSize(size));
+		mxObsObject.setLastChanged(obj.getMetadata().getLastModified());
+		if (obj.getMetadata().getObjectStorageClass() != null)
+			mxObsObject.setStorageClass(obj.getMetadata().getObjectStorageClass().name());
+		return mxObsObject;
+	}
+	
+	/** Human readable size, e.g. 1.4 MB. */
+	public static String formatSize(Long bytes) {
+		if (bytes == null) return "";
+		if (bytes < 1024) return bytes + " B";
+		final String[] units = {"KB", "MB", "GB", "TB", "PB"};
+		double value = bytes;
+		int unit = -1;
+		while (value >= 1024 && unit < units.length - 1) {
+			value /= 1024;
+			unit++;
+		}
+		return String.format(java.util.Locale.ROOT, "%.1f %s", value, units[unit]);
+	}
+
+	public static String getFilenameFromKey(String key) {
+		int lastIndex = key.lastIndexOf('/');
+		if (lastIndex != -1) {
+			return key.substring(key.lastIndexOf('/'));
+		} else {
+			return key;
+		}
+	}
+	
+	public static String getEndpoint(String region) {
+		return new StringBuilder().append(ENDPOINT_PREFIX)
+				.append(region)
+				.append(".")
+				.append(ENDPOINT_SUFFIX).toString();
+	}
+	
+	public static final String DEFAULT_MIME_TYPE = "application/octet-stream";
+
+	/**
+	 * Resolve the MIME type of a file using the JDK only (no third-party library).
+	 * The file name (extension) is tried first, then the content signature.
+	 */
+	public static String getMimeType(String fileName, InputStream ins) throws IOException
+	{
+		String mimeType = null;
+		if (fileName != null && !fileName.isBlank())
+			mimeType = URLConnection.guessContentTypeFromName(fileName.toLowerCase());
+
+		if (mimeType == null && ins != null) {
+			try (InputStream in = ins.markSupported() ? ins : new BufferedInputStream(ins)) {
+				mimeType = URLConnection.guessContentTypeFromStream(in);
+			}
+		}
+
+		return mimeType != null ? mimeType : DEFAULT_MIME_TYPE;
+	}
+
+	public static AccessControlList getACL(huaweiobsconnector.proxies.AccessControlList acl) {
+		switch (acl) {
+		case REST_CANNED_PRIVATE:
+			return AccessControlList.REST_CANNED_PRIVATE;
+		case REST_CANNED_PUBLIC_READ:
+			return AccessControlList.REST_CANNED_PUBLIC_READ;
+		case REST_CANNED_PUBLIC_READ_WRITE:
+			return AccessControlList.REST_CANNED_PUBLIC_READ_WRITE;
+		case REST_CANNED_PUBLIC_READ_DELIVERED:
+			return AccessControlList.REST_CANNED_PUBLIC_READ_DELIVERED;
+		case REST_CANNED_PUBLIC_READ_WRITE_DELIVERED:
+			return AccessControlList.REST_CANNED_PUBLIC_READ_WRITE_DELIVERED;
+		case REST_CANNED_AUTHENTICATED_READ:
+			return AccessControlList.REST_CANNED_AUTHENTICATED_READ;
+		case REST_CANNED_BUCKET_OWNER_READ:
+			return AccessControlList.REST_CANNED_BUCKET_OWNER_READ;
+		case REST_CANNED_BUCKET_OWNER_FULL_CONTROL:
+			return AccessControlList.REST_CANNED_BUCKET_OWNER_FULL_CONTROL;
+		case REST_CANNED_LOG_DELIVERY_WRITE:
+			return AccessControlList.REST_CANNED_LOG_DELIVERY_WRITE;
+		default:
+			return null;
+		}
+	}
+	
+	public static void printConfig(HuaweiConfig config) {
+		HuaweiHelper.LOGGER.trace(String.format("API Credential: Identifier = %s, AccessKey = %s, SecretKey = ****", config.getIdentifier(), config.getAccessKey()));
+	}
+}
