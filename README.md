@@ -30,7 +30,7 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 ## Compatibility
 | Mendix version | Package | Java libraries |
 |---|---|---|
-| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v3.1.1.mpk` | Managed Java dependency (`com.huaweicloud:esdk-obs-java-bundle:3.26.9`), resolved by Studio Pro into `vendorlib/` |
+| 10.24.16+ (LTS) | `release/HuaweiOBSConnector_mx10_v3.1.2.mpk` | Managed Java dependency (`com.huaweicloud:esdk-obs-java-bundle:3.26.9`), resolved by Studio Pro into `vendorlib/` |
 | 9.x | `release/HuaweiOBSConnector_mx9_v2.0.4.mpk` | Jars in `userlib/` (`.RequiredLib`) |
 | 8.x / 7.x | `release/HuaweiOBSConnector_mx8_*.mpk`, `_mx7_*.mpk` | Jars in `userlib/` |
 
@@ -64,6 +64,9 @@ Learn the OBS billing mode and pricing details. You can purchase resources in pa
 - GenerateSignedUrl - Create a temporary signed URL to download (GET) or upload (PUT) an object directly from/to OBS without credentials. Validity is set per call; the Explorer's **Share link** uses the constant `SignedUrlExpirySeconds` (default 3600 seconds)
 
 ## Release notes
+### v3.1.2 (Mendix 10.24)
+- Deleting a `HuaweiConfig` now closes and removes its cached OBS client (after-delete event `ADe_HuaweiConfig` → Java action `EvictClient`), whichever way it is deleted.
+
 ### v3.1.1 (Mendix 10.24)
 - `PutObject` sends the ACL with the upload only (removed the extra `setObjectAcl` call, which failed when no ACL was given).
 - Upload and download streams are now closed after use.
